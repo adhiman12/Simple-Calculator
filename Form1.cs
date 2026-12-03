@@ -14,6 +14,9 @@ namespace SimpleCalculator
             Controls.AddRange(new Control[] { txtA, txtB, lblResult });
             AddButton("+", 20, (a, b) => a + b);
             AddButton("-", 90, (a, b) => a - b);
+            AddButton("×", 160, (a, b) => a * b);
+            AddButton("÷", 230, (a, b) => b == 0 ? throw new DivideByZeroException() : a / b);
+
         }
 
         private void AddButton(string text, int left, Func<double, double, double> operation)
